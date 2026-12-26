@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chirato Corp</title>
+<meta name="claude:search" content="Site vitrine de la communauté Chirato Corp. On y découvre le serveur Discord, les fonctions et commandes de son bot, et les réseaux de la communauté. Design violet et épuré.">
+<style>
+:root{--fond:#f7f4ff;--carte:#fff;--texte:#1b1230;--doux:#62577d;--violet:#8b2be2;--bord:#e4dafa;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#0f0a1c;--carte:#1a1230;--texte:#f3eeff;--doux:#b4a8d4;--violet:#b14eff;--bord:#32255a;color-scheme:dark}}
+:root[data-theme="dark"]{--fond:#0f0a1c;--carte:#1a1230;--texte:#f3eeff;--doux:#b4a8d4;--violet:#b14eff;--bord:#32255a;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+body{background:var(--fond);color:var(--texte);font:16px/1.6 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:24px 18px 48px}
+header{text-align:center;padding:48px 0 32px}
+h1{font-size:clamp(2.4rem,11vw,4.5rem);line-height:1.05;color:var(--violet);letter-spacing:-.02em}
+h2{margin:40px 0 14px}
+p{color:var(--doux)}
+.grille{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:18px;padding:18px}
+.boutons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.btn{padding:12px 20px;border-radius:999px;border:1px solid var(--violet);color:var(--texte);text-decoration:none;font-weight:600}
+.btn.plein{background:var(--violet);color:#fff}
+.btn:not([href]){opacity:.5}
+code{color:var(--violet);font-weight:600}
+footer{text-align:center;margin-top:48px;color:var(--doux)}
+
+body{background:radial-gradient(90% 45% at 50% 0,color-mix(in srgb,var(--violet) 35%,transparent),transparent),var(--fond)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;justify-content:center;padding:10px;background:color-mix(in srgb,var(--fond) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bord)}
+nav a{color:var(--texte);text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--bord)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+h1{background:linear-gradient(100deg,var(--violet),#ff4fa3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{display:inline-block;margin-bottom:14px;padding:4px 14px;border:1px solid var(--bord);border-radius:999px;background:var(--carte);font-size:13px}
+.carte{box-shadow:0 10px 30px color-mix(in srgb,var(--violet) 12%,transparent);transition:transform .2s,border-color .2s}
+.carte:hover{transform:translateY(-4px);border-color:var(--violet)}
+.ico{font-size:28px}
+.point{display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#2ee66b;box-shadow:0 0 6px 2px #2ee66b;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 12px 5px #2ee66b88}}
+@media(prefers-reduced-motion:reduce){.point{animation:none}}
+.btn.plein{background:linear-gradient(100deg,#8b2be2,#d6338a);border:0;box-shadow:0 8px 24px #8b2be266}
+.apercu{max-width:420px;margin:28px auto 0;text-align:left;border-left:4px solid var(--violet)}
+details{background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.carte{transition:none}}
+</style>
+</head>
+<body>
+<nav><a href="#serveur">Serveur</a><a href="#commandes">Commandes</a><a href="#reseaux">Réseaux</a></nav>
+<main>
+<header>
+<span class="badge"><span class="point" aria-hidden="true"></span>Le Discord officiel de la Chirato Corp</span>
+<h1>Chirato Corp</h1>
+<p>La communauté où l’on joue, on discute et on suit les vidéos et les lives.</p>
+<div class="boutons"><a class="btn plein" data-lien="discord">Rejoindre le Discord</a></div>
+<div class="carte apercu"><h3>🚀 Nouveau membre !</h3><p>Bienvenue sur la <b>Chirato Corp</b>, installe-toi bien. 💜</p></div>
+</header>
+
+<h2 id="serveur">Sur le serveur</h2>
+<div class="grille">
+<div class="carte"><div class="ico">🎫</div><h3>Support</h3><p>Des tickets privés pour parler au staff.</p></div>
+<div class="carte"><div class="ico">🎁</div><h3>Giveaways</h3><p>Des tirages au sort en un clic.</p></div>
+<div class="carte"><div class="ico">🔔</div><h3>Notifications</h3><p>Choisis les alertes que tu veux recevoir.</p></div>
+<div class="carte"><div class="ico">💡</div><h3>Idées</h3><p>Propose des vidéos et vote pour tes préférées.</p></div>
+<div class="carte"><div class="ico">🤖</div><h3>IA</h3><p>Mentionne le bot pour lui poser une question.</p></div>
+<div class="carte"><div class="ico">🛡️</div><h3>Sécurité</h3><p>Vérification, anti-spam et modération.</p></div>
+</div>
+
+<h2 id="commandes">Commandes utiles</h2>
+<details open><summary>💬 Participer</summary><p><code>/suggestion</code> proposer une idée pour le serveur</p><p><code>/idee</code> proposer une vidéo TikTok</p></details>
+<details><summary>🧰 Pratique</summary><p><code>/rappel</code> gérer tes rappels</p><p><code>/aide</code> ce que le bot sait faire</p></details>
+<details><summary>📊 Infos</summary><p><code>/userinfo</code> les infos d’un membre</p><p><code>/serveur</code> les chiffres du serveur</p></details>
+
+<h2 id="reseaux">Nos réseaux</h2>
+<div class="boutons">
+<a class="btn" data-lien="tiktok">TikTok</a>
+<a class="btn" data-lien="twitch">Twitch</a>
+<a class="btn" data-lien="youtube">YouTube</a>
+<a class="btn" data-lien="instagram">Instagram</a>
+</div>
+<footer>✨ Chirato Corp</footer>
+</main>
+<script>
+// Liens à compléter
+const LIENS = { discord: "https://discord.gg/5nD34WMXZE", tiktok: "https://www.tiktok.com/@chirato_tvofficiel?lang=fr", twitch: "https://www.twitch.tv/chirato_tv", youtube: "https://www.youtube.com/@Chirato_tv", instagram: "https://www.instagram.com/chirato_tv" };
+document.querySelectorAll("[data-lien]").forEach(a => {
+  const url = LIENS[a.dataset.lien];
+  if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  else a.title = "Bientôt disponible";
+});
+</script>
+</body>
+</html>

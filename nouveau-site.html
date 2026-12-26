@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chirato Corp</title>
+<meta name="claude:search" content="Site vitrine de la communauté Chirato Corp. On y découvre le serveur Discord, les fonctions et commandes de son bot, et les réseaux de la communauté. Design violet et épuré.">
+<style>
+:root{--fond:#f7f4ff;--carte:#fff;--texte:#1b1230;--doux:#62577d;--violet:#8b2be2;--bord:#e4dafa;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#0f0a1c;--carte:#1a1230;--texte:#f3eeff;--doux:#b4a8d4;--violet:#b14eff;--bord:#32255a;color-scheme:dark}}
+:root[data-theme="dark"]{--fond:#0f0a1c;--carte:#1a1230;--texte:#f3eeff;--doux:#b4a8d4;--violet:#b14eff;--bord:#32255a;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+body{background:var(--fond);color:var(--texte);font:16px/1.6 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:24px 18px 48px}
+header{text-align:center;padding:48px 0 32px}
+h1{font-size:clamp(2.4rem,11vw,4.5rem);line-height:1.05;color:var(--violet);letter-spacing:-.02em}
+h2{margin:40px 0 14px}
+p{color:var(--doux)}
+.grille{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:18px;padding:18px}
+.boutons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.btn{padding:12px 20px;border-radius:999px;border:1px solid var(--violet);color:var(--texte);text-decoration:none;font-weight:600}
+.btn.plein{background:var(--violet);color:#fff}
+.btn:not([href]){opacity:.5}
+code{color:var(--violet);font-weight:600}
+footer{text-align:center;margin-top:48px;color:var(--doux)}
+
+body{background:radial-gradient(90% 45% at 50% 0,color-mix(in srgb,var(--violet) 35%,transparent),transparent),var(--fond)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;justify-content:center;padding:10px;background:color-mix(in srgb,var(--fond) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bord)}
+nav a{color:var(--texte);text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--bord)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+h1{background:linear-gradient(100deg,var(--violet),#ff4fa3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{display:inline-block;margin-bottom:14px;padding:4px 14px;border:1px solid var(--bord);border-radius:999px;background:var(--carte);font-size:13px}
+.carte{box-shadow:0 10px 30px color-mix(in srgb,var(--violet) 12%,transparent);transition:transform .2s,border-color .2s}
+.carte:hover{transform:translateY(-4px);border-color:var(--violet)}
+.ico{font-size:28px}
+.point{display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#2ee66b;box-shadow:0 0 6px 2px #2ee66b;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 12px 5px #2ee66b88}}
+@media(prefers-reduced-motion:reduce){.point{animation:none}}
+.btn.plein{background:linear-gradient(100deg,#8b2be2,#d6338a);border:0;box-shadow:0 8px 24px #8b2be266}
+.apercu{max-width:420px;margin:28px auto 0;text-align:left;border-left:4px solid var(--violet)}
+details{background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.carte{transition:none}}
+.logo{display:block;width:130px;height:130px;object-fit:cover;border-radius:50%;margin:0 auto 14px;border:3px solid var(--violet);box-shadow:0 0 30px #b14eff88}
+.etat{display:inline-block;font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;border:1px solid var(--bord);color:var(--doux);margin-left:8px;vertical-align:middle}
+.etat.live{background:#e91916;border-color:#e91916;color:#fff}
+#twitch{aspect-ratio:16/9;min-height:220px;border-radius:18px;overflow:hidden;background:var(--carte)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&display=swap">
+<style>
+:root[data-theme="dark"]{--fond:#08060f;--carte:#ffffff0a;--texte:#f4f1fb;--doux:#a49dbb;--violet:#b78cff;--bord:#ffffff17}
+body{font-family:Outfit,system-ui,sans-serif;background:radial-gradient(60% 35% at 15% 0,#6d28d955,transparent),radial-gradient(50% 30% at 90% 12%,#db277733,transparent),var(--fond)}
+main{max-width:920px}
+nav{width:max-content;max-width:calc(100% - 24px);margin:10px auto 0;top:calc(env(safe-area-inset-top,0px) + 10px);border:1px solid var(--bord);border-radius:999px;background:#110d1ccc;padding:6px}
+nav a{border:0;color:var(--doux)}
+nav a:hover{color:#fff;background:#ffffff14}
+header{padding:56px 0 24px}
+h1{font-weight:800;letter-spacing:-.045em;background:linear-gradient(180deg,#fff 30%,#b78cff);-webkit-background-clip:text;background-clip:text}
+h2{margin:72px 0 18px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.22em;color:var(--violet);display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--bord),transparent)}
+h3{font-weight:500;font-size:19px}
+.badge{background:var(--carte);backdrop-filter:blur(12px);padding:7px 16px;letter-spacing:.02em}
+.logo{border:0;padding:3px;background:linear-gradient(135deg,#b78cff,#ec4899);box-shadow:0 20px 60px #7c3aed66}
+.carte,details,#twitch{background:var(--carte);border:1px solid var(--bord);border-radius:22px;box-shadow:inset 0 1px 0 #ffffff0d}
+.carte{padding:24px;backdrop-filter:blur(14px)}
+.carte:hover{border-color:#b78cff77;background:#ffffff10}
+.ico{display:grid;place-items:center;width:48px;height:48px;margin-bottom:14px;border-radius:14px;background:#b78cff1f;font-size:23px}
+.apercu{border-left:3px solid var(--violet)}
+.btn{border:1px solid var(--bord);background:var(--carte);font-weight:500;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--violet)}
+.btn.plein{background:#fff;color:#14091f;box-shadow:0 10px 40px #b78cff55;font-weight:700;padding:14px 28px}
+code{background:#b78cff1a;border-radius:8px;padding:2px 9px;margin-right:6px;font-weight:500}
+details{padding:18px 20px}
+footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--bord);letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+[hidden]{display:none!important}
+.menu{background:none;border:0;padding:0;margin:0;box-shadow:none;position:relative}
+.menu summary{list-style:none;padding:6px 18px}
+.menu div{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 12px);min-width:200px;display:grid;padding:8px;border-radius:18px;background:#14101f;border:1px solid var(--bord)}
+.menu a{text-align:center}
+#statut{padding-top:28px;color:#2c2f42}
+#statut>p{text-align:center;margin-top:18px}
+.bloc{display:flex;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:20px;margin-bottom:12px;text-transform:uppercase}
+.bloc b{font-weight:800;letter-spacing:.04em}
+.bloc em{margin-left:auto;font-style:normal;font-size:14px;text-transform:none}
+.grand{display:block;padding:30px;--c:#9a9ab0}
+.grand small{display:block;letter-spacing:.25em;margin-top:22px}
+.grand strong{display:block;font-size:clamp(1.6rem,8vw,2.6rem);font-weight:800;color:var(--c)}
+.grand p{color:#5d6075;text-transform:none}
+.grand[data-e="ok"]{--c:#4cb474;box-shadow:0 18px 50px #4cb47455}
+.grand[data-e="non"]{--c:#e5484d}
+.rond{display:block;width:64px;height:64px;border-radius:50%;background:var(--c);border:14px solid #fff;outline:2px solid #4cb47433;animation:pulse2 2s infinite}
+@keyframes pulse2{50%{outline-offset:12px;outline-color:transparent}}
+.pt{width:11px;height:11px;border-radius:50%;background:#9a9ab0}
+.pt[data-e="ok"]{background:#4cb474;box-shadow:0 0 10px #4cb474}
+.pt[data-e="non"]{background:#e5484d}
+.chiffres{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px;color:var(--texte)}
+.chiffres small{display:block;text-transform:uppercase;letter-spacing:.2em;color:var(--doux)}
+.chiffres b{font-size:22px}
+</style>
+</head>
+<body>
+<nav><details class="menu"><summary>☰ Menu</summary><div><a href="#accueil">Accueil</a><a href="#serveur">Serveur</a><a href="#commandes">Commandes</a><a href="#reseaux">Réseaux</a><a href="#statut">Statut</a></div></details></nav>
+<main>
+<section id="statut" hidden>
+<div class="bloc grand" data-s="bot"><span class="rond"></span><small>// Chirato Corp</small><strong id="titre">Vérification…</strong><p id="detail">On interroge le serveur Discord.</p></div>
+<div class="bloc"><span class="pt" data-p="bot"></span><b>Bot Discord</b><em id="s-bot">…</em></div>
+<div class="bloc"><span class="pt" data-p="discord"></span><b>Serveur Discord</b><em id="s-discord">…</em></div>
+<div class="bloc"><span class="pt" data-p="twitch"></span><b>Live Twitch</b><em id="s-twitch">…</em></div>
+<div class="chiffres"><div><small>Membres</small><b id="membres">–</b></div><div><small>En ligne</small><b id="enligne">–</b></div><div><small>Vérifié à</small><b id="heure">–</b></div></div>
+<p>Cette page se met à jour toute seule chaque minute.</p>
+</section>
+<header>
+<span class="badge"><span class="point" aria-hidden="true"></span>Le Discord officiel de la Chirato Corp</span>
+<img class="logo" src="logo.png" alt="Logo Chirato Corp" onerror="this.remove()">
+<h1>Chirato Corp</h1>
+<p>La communauté où l’on joue, on discute et on suit les vidéos et les lives.</p>
+<div class="boutons"><a class="btn plein" data-lien="discord">Rejoindre le Discord</a></div>
+<div class="carte apercu"><h3>🚀 Nouveau membre !</h3><p>Bienvenue sur la <b>Chirato Corp</b>, installe-toi bien. 💜</p></div>
+</header>
+
+<h2>Twitch <span class="etat" id="etat">Hors ligne</span></h2>
+<div id="twitch"></div>
+
+<h2>Dernières vidéos TikTok</h2>
+<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@chirato_tvofficiel" data-unique-id="chirato_tvofficiel" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0 auto">
+<section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@chirato_tvofficiel">Voir @chirato_tvofficiel sur TikTok</a></section>
+</blockquote>
+
+<h2 id="serveur">Sur le serveur</h2>
+<div class="grille">
+<div class="carte"><div class="ico">🎫</div><h3>Support</h3><p>Des tickets privés pour parler au staff.</p></div>
+<div class="carte"><div class="ico">🎁</div><h3>Giveaways</h3><p>Des tirages au sort en un clic.</p></div>
+<div class="carte"><div class="ico">🔔</div><h3>Notifications</h3><p>Choisis les alertes que tu veux recevoir.</p></div>
+<div class="carte"><div class="ico">💡</div><h3>Idées</h3><p>Propose des vidéos et vote pour tes préférées.</p></div>
+<div class="carte"><div class="ico">🤖</div><h3>IA</h3><p>Mentionne le bot pour lui poser une question.</p></div>
+<div class="carte"><div class="ico">🛡️</div><h3>Sécurité</h3><p>Vérification, anti-spam et modération.</p></div>
+</div>
+
+<h2 id="commandes">Commandes utiles</h2>
+<details open><summary>💬 Participer</summary><p><code>/suggestion</code> proposer une idée pour le serveur</p><p><code>/idee</code> proposer une vidéo TikTok</p></details>
+<details><summary>🧰 Pratique</summary><p><code>/rappel</code> gérer tes rappels</p><p><code>/aide</code> ce que le bot sait faire</p></details>
+<details><summary>📊 Infos</summary><p><code>/userinfo</code> les infos d’un membre</p><p><code>/serveur</code> les chiffres du serveur</p></details>
+
+<h2 id="reseaux">Nos réseaux</h2>
+<div class="boutons">
+<a class="btn" data-lien="tiktok">TikTok</a>
+<a class="btn" data-lien="twitch">Twitch</a>
+<a class="btn" data-lien="youtube">YouTube</a>
+<a class="btn" data-lien="instagram">Instagram</a>
+</div>
+<footer>✨ Chirato Corp</footer>
+</main>
+<script>
+// Liens à compléter
+const LIENS = { discord: "https://discord.gg/5nD34WMXZE", tiktok: "https://www.tiktok.com/@chirato_tvofficiel?lang=fr", twitch: "https://www.twitch.tv/chirato_tv", youtube: "https://www.youtube.com/@Chirato_tv", instagram: "https://www.instagram.com/chirato_tv" };
+document.querySelectorAll("[data-lien]").forEach(a => {
+  const url = LIENS[a.dataset.lien];
+  if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  else a.title = "Bientôt disponible";
+});
+</script>
+<script src="https://player.twitch.tv/js/embed/v1.js"></script>
+<script>
+if (window.Twitch) {
+  const lecteur = new Twitch.Player("twitch", { channel: "chirato_tv", width: "100%", height: "100%", parent: [location.hostname], autoplay: false });
+  const etat = document.getElementById("etat");
+  lecteur.addEventListener(Twitch.Player.ONLINE, () => { etat.textContent = "🔴 EN LIVE"; etat.classList.add("live"); });
+  lecteur.addEventListener(Twitch.Player.OFFLINE, () => { etat.textContent = "Hors ligne"; etat.classList.remove("live"); });
+}
+</script>
+<script async src="https://www.tiktok.com/embed.js"></script>
+<script>
+const BOT = "irato corp";
+const $ = id => document.getElementById(id);
+function marquer(cle, etat, texte) {
+  document.querySelector(`[data-p="${cle}"]`).dataset.e = etat;
+  $("s-" + cle).textContent = texte;
+}
+async function verifier() {
+  let titre = "Indisponible", detail = "Impossible de vérifier pour le moment.", etat = "";
+  try {
+    const inv = await (await fetch("https://discord.com/api/v10/invites/5nD34WMXZE?with_counts=true")).json();
+    $("membres").textContent = inv.approximate_member_count;
+    $("enligne").textContent = inv.approximate_presence_count;
+    marquer("discord", "ok", "Opérationnel");
+    const rep = await fetch(`https://discord.com/api/guilds/${inv.guild.id}/widget.json`);
+    if (!rep.ok) throw new Error("widget");
+    const widget = await rep.json();
+    const ok = widget.members.some(m => m.username.toLowerCase().includes(BOT));
+    etat = ok ? "ok" : "non";
+    titre = ok ? "Opérationnel" : "Hors ligne";
+    detail = ok ? "Le bot Chirato Corp est connecté." : "Le bot n’apparaît pas en ligne pour le moment.";
+    marquer("bot", etat, titre);
+  } catch (e) {
+    marquer("bot", "", "Inconnu");
+  }
+  $("titre").textContent = titre;
+  $("detail").textContent = detail;
+  document.querySelector(".grand").dataset.e = etat;
+  const live = document.getElementById("etat").classList.contains("live");
+  marquer("twitch", live ? "ok" : "", live ? "En live" : "Hors ligne");
+  $("heure").textContent = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+}
+function vue() {
+  const statut = location.hash === "#statut";
+  [...document.querySelector("main").children].forEach(e => e.hidden = statut ? e.id !== "statut" : e.id === "statut");
+  document.querySelector(".menu").open = false;
+  if (statut) { scrollTo(0, 0); verifier(); }
+  else if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+addEventListener("hashchange", vue);
+setInterval(() => { if (location.hash === "#statut") verifier(); }, 60000);
+vue();
+</script>
+</body>
+</html>

@@ -44,6 +44,10 @@ details{background:var(--carte);border:1px solid var(--bord);border-radius:14px;
 summary{cursor:pointer;font-weight:700}
 details p{margin-top:8px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.carte{transition:none}}
+.logo{display:block;width:130px;height:130px;object-fit:cover;border-radius:50%;margin:0 auto 14px;border:3px solid var(--violet);box-shadow:0 0 30px #b14eff88}
+.etat{display:inline-block;font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;border:1px solid var(--bord);color:var(--doux);margin-left:8px;vertical-align:middle}
+.etat.live{background:#e91916;border-color:#e91916;color:#fff}
+#twitch{aspect-ratio:16/9;min-height:220px;border-radius:18px;overflow:hidden;background:var(--carte)}
 </style>
 </head>
 <body>
@@ -51,11 +55,20 @@ details p{margin-top:8px}
 <main>
 <header>
 <span class="badge"><span class="point" aria-hidden="true"></span>Le Discord officiel de la Chirato Corp</span>
+<img class="logo" src="logo.png" alt="Logo Chirato Corp" onerror="this.remove()">
 <h1>Chirato Corp</h1>
 <p>La communauté où l’on joue, on discute et on suit les vidéos et les lives.</p>
 <div class="boutons"><a class="btn plein" data-lien="discord">Rejoindre le Discord</a></div>
 <div class="carte apercu"><h3>🚀 Nouveau membre !</h3><p>Bienvenue sur la <b>Chirato Corp</b>, installe-toi bien. 💜</p></div>
 </header>
+
+<h2>Twitch <span class="etat" id="etat">Hors ligne</span></h2>
+<div id="twitch"></div>
+
+<h2>Dernières vidéos TikTok</h2>
+<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@chirato_tvofficiel" data-unique-id="chirato_tvofficiel" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0 auto">
+<section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@chirato_tvofficiel">Voir @chirato_tvofficiel sur TikTok</a></section>
+</blockquote>
 
 <h2 id="serveur">Sur le serveur</h2>
 <div class="grille">
@@ -90,5 +103,15 @@ document.querySelectorAll("[data-lien]").forEach(a => {
   else a.title = "Bientôt disponible";
 });
 </script>
+<script src="https://player.twitch.tv/js/embed/v1.js"></script>
+<script>
+if (window.Twitch) {
+  const lecteur = new Twitch.Player("twitch", { channel: "chirato_tv", width: "100%", height: "100%", parent: [location.hostname], autoplay: false });
+  const etat = document.getElementById("etat");
+  lecteur.addEventListener(Twitch.Player.ONLINE, () => { etat.textContent = "🔴 EN LIVE"; etat.classList.add("live"); });
+  lecteur.addEventListener(Twitch.Player.OFFLINE, () => { etat.textContent = "Hors ligne"; etat.classList.remove("live"); });
+}
+</script>
+<script async src="https://www.tiktok.com/embed.js"></script>
 </body>
 </html>
